@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [main-site] Removed the full stop from the Contact heading and matched its green to the Home hero.
+
 - [main-site] Used the current ThatBioTutor logo in the WordPress dashboard toolbar.
 
 - [main-site] Combined the remaining split programme headings into single editor fields, including Lesson, Testimonials and Hall of Fame.

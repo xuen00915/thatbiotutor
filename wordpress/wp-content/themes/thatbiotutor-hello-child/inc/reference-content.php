@@ -518,7 +518,7 @@ function tbt_reference_content(): array
             'contact' => [
                 'source' => $crawlSource('/contact'),
                 'fields' => [
-                    'contact_heading' => 'Contact.',
+                    'contact_heading' => 'Contact',
                 ],
             ],
             'trees' => [
