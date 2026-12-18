@@ -30,7 +30,7 @@
   }
 
   function handleMenuKeydown(event, menu, toggle) {
-    if (event.key !== 'Escape') return false;
+    if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return false;
     event.preventDefault();
     closeMenu(menu, toggle, true);
     return true;

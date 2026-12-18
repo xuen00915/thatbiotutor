@@ -415,7 +415,9 @@ const sizes = [
     const singleCertificateTrigger = tutorCards.nth(2).locator('[data-certificate-lightbox-trigger]');
     await singleCertificateTrigger.click();
     if (await lightboxPrevious.isVisible() || await lightboxNext.isVisible()) throw new Error(`Single-certificate lightbox shows unnecessary controls at ${viewport.width}`);
-    await certificateLightbox.locator('[data-certificate-lightbox-close]').click();
+    await page.keyboard.press('Escape');
+    await certificateLightbox.waitFor({ state: 'hidden' });
+    if (!await singleCertificateTrigger.evaluate((trigger) => trigger === document.activeElement)) throw new Error(`Escape did not restore certificate focus at ${viewport.width}`);
     if (viewport.width >= 1000) {
       const aboutHero = await page.locator('[data-section="hero"]').boundingBox();
       const missionBar = await page.locator('[data-section="mission"] .tbt-institutional-title-bar').boundingBox();

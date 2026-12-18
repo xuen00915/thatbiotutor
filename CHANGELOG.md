@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- [main-site] Let Escape close enlarged tutor certificates and restore focus by handling it in navigation only when the mobile menu is open.
+
 - [main-site] Removed the full stop from the Contact heading and matched its green to the Home hero.
 
 - [main-site] Used the current ThatBioTutor logo in the WordPress dashboard toolbar.

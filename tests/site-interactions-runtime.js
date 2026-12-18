@@ -25,11 +25,18 @@ if (menu.hidden || toggle.getAttribute('aria-expanded') !== 'true') throw new Er
 api.closeMenu(menu, toggle, true);
 if (!menu.hidden || toggle.getAttribute('aria-expanded') !== 'false' || !toggle.focused) throw new Error('closeMenu/focus return failed');
 
-menu.hidden = false;
 toggle.focused = false;
 let prevented = false;
-api.handleMenuKeydown({ key: 'Escape', preventDefault() { prevented = true; } }, menu, toggle);
-if (!menu.hidden || !toggle.focused || !prevented) throw new Error('Escape path failed');
+const escape = { key: 'Escape', preventDefault() { prevented = true; } };
+for (const mobile of [true, false]) {
+  api.syncNavigationViewport(menu, toggle, [], mobile);
+  if (api.handleMenuKeydown(escape, menu, toggle) || prevented || toggle.focused || menu.hidden !== mobile) {
+    throw new Error('Collapsed menu must leave Escape available to native dialogs and preserve navigation');
+  }
+}
+api.openMenu(menu, toggle);
+api.handleMenuKeydown(escape, menu, toggle);
+if (!menu.hidden || !toggle.focused || !prevented || toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Escape path failed');
 
 const submenu = new MockElement();
 const submenuToggle = new MockElement();
